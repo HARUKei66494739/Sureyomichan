@@ -309,13 +309,17 @@ class MainWindowViewModel : BindableBase {
 						};
 
 						if(result == 200) {
+							var message = __code switch {
+								{ } => "認証が完了しました。",
+								_ => "認証が拒否またはキャンセルされました。",
+							};
 							var text = $@"<!DOCTYPE html>
 <html lang=""ja"">
 <head>
   <meta charset=""utf-8"">
   <title>すれ詠みちゃん</title>
 </head>
-<body>認証は終了しました。このタブは閉じてください。</body>";
+<body>{message}このタブは閉じてください。</body>";
 							var utf8 = Encoding.UTF8.GetBytes(text);
 							response.ContentLength64 = utf8.Length;
 							response.OutputStream.Write(utf8, 0, utf8.Length);
